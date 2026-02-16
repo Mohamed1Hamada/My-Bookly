@@ -9,7 +9,7 @@ class SplashViewBody extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [const Spacer(), Image.asset(AsstesData.logo), const Spacer()],
+      children: [Image.asset(AsstesData.logo)],
     );
   }
 }
