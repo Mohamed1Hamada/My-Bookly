@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:folder/Features/Home/presentation/view/home_view.dart';
 import 'package:folder/Features/Splash/presentation/views/widgets/sliding_text.dart';
+import 'package:folder/constants.dart';
 import 'package:folder/core/utlis/asstes.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:get/get_navigation/src/routes/transitions_type.dart';
 
 class SplashViewBody extends StatefulWidget {
   const SplashViewBody({super.key});
@@ -17,6 +22,7 @@ class _SplashViewBodyState extends State<SplashViewBody>
   void initState() {
     super.initState();
     initSlidingAnimation();
+    navigateToHomeView();
   }
 
   @override
@@ -38,9 +44,6 @@ class _SplashViewBodyState extends State<SplashViewBody>
     );
   }
 
-
-
-
   // Animation Functions
   void initSlidingAnimation() {
     animationController = AnimationController(
@@ -52,5 +55,17 @@ class _SplashViewBodyState extends State<SplashViewBody>
       end: Offset.zero,
     ).animate(animationController);
     animationController.forward();
+  }
+
+  // Navigation Function
+
+  void navigateToHomeView() {
+    Future.delayed(const Duration(seconds: 2), () {
+      Get.to(
+        () => const HomeView(),
+        transition: Transition.fade,
+        duration: kTransitionDuration,
+      );
+    });
   }
 }
