@@ -14,7 +14,7 @@ class Bookly extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(scaffoldBackgroundColor: const Color(KprimaryColor)),
+      theme: ThemeData.dark().copyWith(scaffoldBackgroundColor: kPrimaryColor),
 
       home: const SplashView(),
     );

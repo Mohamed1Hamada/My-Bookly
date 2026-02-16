@@ -1,3 +1,3 @@
 class AsstesData {
-  static const logo = 'assets/images/logo.png';
+  static const logo = 'assets/images/Logo.png';
 }

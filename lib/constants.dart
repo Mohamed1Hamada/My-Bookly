@@ -1,2 +1,3 @@
+import 'package:flutter/material.dart';
 
-const KprimaryColor = 0xFF100B20;
+const Color kPrimaryColor = Color(0xFF100B20);
