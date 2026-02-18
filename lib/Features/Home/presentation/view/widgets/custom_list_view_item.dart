@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:folder/core/utlis/asstes.dart';
+import 'package:folder/core/utlis/assets.dart';
 
 class CustomListViewItem extends StatelessWidget {
   const CustomListViewItem({super.key});
@@ -12,9 +12,10 @@ class CustomListViewItem extends StatelessWidget {
         aspectRatio: 2.7 / 4,
         child: Container(
           decoration: const BoxDecoration(
+            color: Colors.red,
             borderRadius: BorderRadius.all(Radius.circular(16)),
             image: DecorationImage(
-              image: AssetImage(AsstesData.test),
+              image: AssetImage(AssetsData.test),
               fit: BoxFit.fill,
             ),
           ),
