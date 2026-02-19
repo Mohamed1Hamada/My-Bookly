@@ -1,19 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:folder/Features/Home/presentation/view/widgets/custom_app_bar.dart';
 
-import 'package:folder/Features/Home/presentation/view/widgets/featured_list_view_item.dart';
+import 'package:folder/Features/Home/presentation/view/widgets/featured_books_list_view.dart';
+import 'package:folder/core/utlis/styles.dart';
 
 class HomeViewBody extends StatelessWidget {
   const HomeViewBody({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        const CustomAppBar(),
-        const SizedBox(height: 20),
-        FeaturedListViewItem(),
-      ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const CustomAppBar(),
+          FeaturedBooksListView(),
+          const SizedBox(height: 40),
+          Text('Best Seller ', style: Styles.titleMedium),
+        ],
+      ),
     );
   }
 }
