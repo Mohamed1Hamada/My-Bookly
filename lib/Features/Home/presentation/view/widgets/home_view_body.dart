@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:folder/Features/Home/presentation/view/widgets/custom_app_bar.dart';
 
 import 'package:folder/Features/Home/presentation/view/widgets/featured_books_list_view.dart';
+import 'package:folder/constants.dart';
 import 'package:folder/core/utlis/assets.dart';
 import 'package:folder/core/utlis/styles.dart';
 
@@ -18,7 +19,10 @@ class HomeViewBody extends StatelessWidget {
           const CustomAppBar(),
           FeaturedBooksListView(),
           const SizedBox(height: 40),
-          Text('Best Seller ', style: Styles.titleMedium),
+          Text(
+            'Best Seller ',
+            style: Styles.textStyle20.copyWith(fontFamily: kGtSectraFine),
+          ),
           const SizedBox(height: 20),
           const BestSellerListViewItem(),
         ],
@@ -33,7 +37,7 @@ class BestSellerListViewItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 120,
+      height: 125,
       child: Row(
         children: [
           AspectRatio(
