@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:folder/Features/Home/presentation/view/widgets/best_seller_list_view_item.dart';
+import 'package:folder/Features/Home/presentation/view/widgets/best_seller_list_view.dart';
 import 'package:folder/Features/Home/presentation/view/widgets/custom_app_bar.dart';
 import 'package:folder/Features/Home/presentation/view/widgets/featured_books_list_view.dart';
 import 'package:folder/constants.dart';
@@ -10,23 +10,36 @@ class HomeViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 30.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const CustomAppBar(),
-          FeaturedBooksListView(),
-          const SizedBox(height: 40),
-          Text(
-            'Best Seller ',
-            style: Styles.textStyle20.copyWith(fontFamily: kGtSectraFine),
+    return CustomScrollView(
+      slivers: [
+        SliverToBoxAdapter(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 30.0),
+                child: const CustomAppBar(),
+              ),
+              const FeaturedBooksListView(),
+              const SizedBox(height: 50),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 30.0),
+                child: Text(
+                  'Best Seller ',
+                  style: Styles.textStyle20.copyWith(fontFamily: kGtSectraFine),
+                ),
+              ),
+              const SizedBox(height: 20),
+            ],
           ),
-          const SizedBox(height: 20),
-          
-          const BestSellerListViewItem(),
-        ],
-      ),
+        ),
+        const SliverFillRemaining(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 30.0),
+            child: BestSellerListView(),
+          ),
+        ),
+      ],
     );
   }
 }
