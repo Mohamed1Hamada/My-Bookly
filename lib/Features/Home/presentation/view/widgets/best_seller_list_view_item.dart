@@ -34,12 +34,27 @@ class BestSellerListViewItem extends StatelessWidget {
                 child: const Text(
                   'Harry Potter and the Goblet of Fire',
                   textAlign: TextAlign.start,
-                  style: Styles.textStyle20,
+                  style: Styles.textStyle20.copyWith(fontFamily: 'GtSectraFine'),
                   overflow: TextOverflow.ellipsis,
                   maxLines: 2,
                 ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 3),
+              const Text(
+                'J.K. Rowling',
+                style: Styles.textStyle14,
+              ),
+              const SizedBox(height: 3),
+              Row(
+                children: const [
+                  text(
+                    '19.99$',
+                    style: Styles.textStyle20.copyWith(fontWeight: FontWeight.bold),
+                  ),
+                  SizedBox(width: 3),
+                  
+                ],
+              ),
             ],
           ),
         ],
