@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:folder/Features/Home/presentation/view/widgets/book_rating.dart';
 import 'package:folder/core/utlis/assets.dart';
 import 'package:folder/core/utlis/styles.dart';
 
@@ -31,28 +32,29 @@ class BestSellerListViewItem extends StatelessWidget {
             children: [
               SizedBox(
                 width: MediaQuery.of(context).size.width * .5,
-                child: const Text(
+                child: Text(
                   'Harry Potter and the Goblet of Fire',
                   textAlign: TextAlign.start,
-                  style: Styles.textStyle20.copyWith(fontFamily: 'GtSectraFine'),
+                  style: Styles.textStyle20.copyWith(
+                    fontFamily: 'GtSectraFine',
+                  ),
                   overflow: TextOverflow.ellipsis,
                   maxLines: 2,
                 ),
               ),
               const SizedBox(height: 3),
-              const Text(
-                'J.K. Rowling',
-                style: Styles.textStyle14,
-              ),
+              const Text('J.K. Rowling', style: Styles.textStyle14),
               const SizedBox(height: 3),
               Row(
-                children: const [
-                  text(
-                    '19.99$',
-                    style: Styles.textStyle20.copyWith(fontWeight: FontWeight.bold),
+                children: [
+                  Text(
+                    '19.99 \$',
+                    style: Styles.textStyle20.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   SizedBox(width: 3),
-                  
+                  BookRating(),
                 ],
               ),
             ],
