@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:folder/Features/Home/presentation/view/home_view.dart';
 import 'package:folder/Features/Splash/presentation/views/widgets/sliding_text.dart';
-import 'package:folder/constants.dart';
+import 'package:folder/core/utlis/app_router.dart';
 import 'package:folder/core/utlis/assets.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/src/extension_navigation.dart';
-import 'package:get/get_navigation/src/routes/transitions_type.dart';
+import 'package:go_router/go_router.dart';
 
 class SplashViewBody extends StatefulWidget {
   const SplashViewBody({super.key});
@@ -61,11 +58,12 @@ class _SplashViewBodyState extends State<SplashViewBody>
 
   void navigateToHomeView() {
     Future.delayed(const Duration(seconds: 2), () {
-      Get.to(
-        () => const HomeView(),
-        transition: Transition.fade,
-        duration: kTransitionDuration,
-      );
+      // Get.to(
+      //   () => const HomeView(),
+      //   transition: Transition.fade,
+      //   duration: kTransitionDuration,
+      // );
+      GoRouter.of(context).push(AppRouter.kHomeView);
     });
   }
 }
