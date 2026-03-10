@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:folder/core/utlis/styles.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class BookRating extends StatelessWidget {
   const BookRating({super.key});
@@ -9,7 +8,7 @@ class BookRating extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        const Icon(FontAwesomeIcons.solidStar, color: Color(0xFFFFDD4F)),
+        const Icon(Icons.star, color: Color(0xFFFFDD4F)),
         const SizedBox(width: 6.3),
         const Text('4.8', style: Styles.textStyle16),
         const SizedBox(width: 5),
