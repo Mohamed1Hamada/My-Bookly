@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:folder/core/utlis/assets.dart';
 
-class FeaturedItem extends StatelessWidget {
-  const FeaturedItem({super.key});
+class CustomBookItem extends StatelessWidget {
+  const CustomBookItem({super.key});
 
   @override
   Widget build(BuildContext context) {
