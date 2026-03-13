@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
-
 import 'package:folder/constants.dart';
 import 'package:folder/core/utlis/app_router.dart';
-
 import 'package:google_fonts/google_fonts.dart';
 
 void main() {
