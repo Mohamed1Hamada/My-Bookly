@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:folder/core/utlis/app_router.dart';
 import 'package:folder/core/utlis/assets.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
 
 class CustomAppBar extends StatelessWidget {
@@ -15,9 +17,9 @@ class CustomAppBar extends StatelessWidget {
           const Spacer(),
           IconButton(
             onPressed: () {
-              GoRouter.of(context).push('/searchView');
+              GoRouter.of(context).push(AppRouter.kSearchView);
             },
-            icon: const Icon(Icons.search, size: 24),
+            icon: const FaIcon(FontAwesomeIcons.magnifyingGlass, size: 22),
           ),
         ],
       ),
