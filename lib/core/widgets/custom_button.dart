@@ -14,7 +14,7 @@ class CustomButton extends StatelessWidget {
   final Color backgroundColor;
   final Color textColor;
   final BorderRadius? borderRadius;
-  final double? fontSize ;
+  final double? fontSize;
 
   @override
   Widget build(BuildContext context) {
@@ -30,13 +30,11 @@ class CustomButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 16),
         ),
         child: Text(
-          text ,
-          
+          text,
           style: Styles.textStyle18.copyWith(
             fontWeight: FontWeight.w900,
             color: textColor,
             fontSize: fontSize,
-            
           ),
         ),
       ),
