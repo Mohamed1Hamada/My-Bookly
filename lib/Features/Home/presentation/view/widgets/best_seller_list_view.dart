@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:folder/Features/Home/presentation/view/widgets/best_seller_list_view_item.dart';
+import 'package:folder/Features/Home/presentation/view/widgets/book_list_view_item.dart';
 
 class BestSellerListView extends StatelessWidget {
   const BestSellerListView({super.key});
@@ -13,7 +13,7 @@ class BestSellerListView extends StatelessWidget {
       itemBuilder: (context, index) {
         return Padding(
           padding: const EdgeInsets.symmetric(vertical: 10),
-          child: const BestSellerListViewItem(),
+          child: const BOOKListViewItem(),
         );
       },
     );

@@ -8,7 +8,6 @@ class CustomSearchTextField extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextField(
       decoration: InputDecoration(
-        filled: true,
         enabledBorder: outlineInputBorder(),
         focusedBorder: outlineInputBorder(),
         hintText: 'Search',

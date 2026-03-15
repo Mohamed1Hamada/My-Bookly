@@ -5,8 +5,8 @@ import 'package:folder/core/utlis/assets.dart';
 import 'package:folder/core/utlis/styles.dart';
 import 'package:go_router/go_router.dart';
 
-class BestSellerListViewItem extends StatelessWidget {
-  const BestSellerListViewItem({super.key});
+class BOOKListViewItem extends StatelessWidget {
+  const BOOKListViewItem({super.key});
 
   @override
   Widget build(BuildContext context) {
