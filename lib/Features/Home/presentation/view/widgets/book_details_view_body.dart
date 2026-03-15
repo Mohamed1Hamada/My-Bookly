@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:folder/Features/Home/presentation/view/widgets/book_rating.dart';
+import 'package:folder/Features/Home/presentation/view/widgets/books_action.dart';
 import 'package:folder/Features/Home/presentation/view/widgets/custom_book_details_app_bar.dart';
 import 'package:folder/Features/Home/presentation/view/widgets/custom_book_item.dart';
 import 'package:folder/core/utlis/styles.dart';
+
 
 class BookDetailsViewBody extends StatelessWidget {
   const BookDetailsViewBody({super.key});
@@ -37,6 +39,8 @@ class BookDetailsViewBody extends StatelessWidget {
           ),
           const SizedBox(height: 18),
           const BookRating(mainAxisAlignment: MainAxisAlignment.center),
+          const SizedBox(height: 37),
+          const BooksAction(),
         ],
       ),
     );
