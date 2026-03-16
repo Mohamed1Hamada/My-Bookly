@@ -3,7 +3,6 @@ import 'package:folder/core/utlis/assets.dart';
 
 class CustomBookItem extends StatelessWidget {
   const CustomBookItem({super.key});
-  
 
   @override
   Widget build(BuildContext context) {
