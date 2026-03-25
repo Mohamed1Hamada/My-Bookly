@@ -24,7 +24,9 @@ class Bookly extends StatelessWidget {
           create: (context) => NewsetBooksCubit(getIt.get<HomeRepoImpl>()),
         ),
         BlocProvider(
-          create: (context) => FeaturedBooksCubit(getIt.get<HomeRepoImpl>()),
+          create: (context) =>
+              FeaturedBooksCubit(getIt.get<HomeRepoImpl>())
+                ..fetchFeaturedBooks(),   // Fetch featured books when the cubit is created
         ),
       ],
       child: MaterialApp.router(
