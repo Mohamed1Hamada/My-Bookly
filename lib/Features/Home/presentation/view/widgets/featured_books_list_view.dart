@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:folder/Features/Home/presentation/manager/Featured_books/featured_books_cubit.dart';
-import 'package:folder/Features/Home/presentation/view/widgets/custom_book_item.dart';
+import 'package:folder/Features/Home/presentation/view/widgets/custom_book_image.dart';
 import 'package:folder/core/widgets/custom_error_widget.dart';
 import 'package:folder/core/widgets/custom_loading_indicator.dart';
 
@@ -16,11 +16,16 @@ class FeaturedBooksListView extends StatelessWidget {
           return SizedBox(
             height: MediaQuery.of(context).size.height * 0.3,
             child: ListView.builder(
+              physics: const BouncingScrollPhysics(),
+              itemCount: state.books.length,
               scrollDirection: Axis.horizontal,
               itemBuilder: (context, index) {
-                return const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 8.0),
-                  child: CustomBookItem(),
+                return Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                  child: CustomBookImage(
+                    imageUrl:
+                        state.books[index].volumeInfo.imageLinks.thumbnail,
+                  ),
                 );
               },
             ),

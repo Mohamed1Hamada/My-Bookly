@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:folder/Features/Home/presentation/view/widgets/book_rating.dart';
 import 'package:folder/Features/Home/presentation/view/widgets/books_action.dart';
-import 'package:folder/Features/Home/presentation/view/widgets/custom_book_item.dart';
+import 'package:folder/Features/Home/presentation/view/widgets/custom_book_image.dart';
 import 'package:folder/core/utlis/styles.dart';
 
 class BooksDetailsSection extends StatelessWidget {
@@ -13,7 +13,7 @@ class BooksDetailsSection extends StatelessWidget {
       children: [
         Padding(
           padding: EdgeInsets.symmetric(horizontal: width * .2),
-          child: const CustomBookItem(),
+          child: const CustomBookImage(imageUrl: '', ),
         ),
         const SizedBox(height: 43),
         Text(

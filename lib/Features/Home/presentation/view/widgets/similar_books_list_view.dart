@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:folder/Features/Home/presentation/view/widgets/custom_book_item.dart';
+import 'package:folder/Features/Home/presentation/view/widgets/custom_book_image.dart';
 
 class SimilarBooksListView extends StatelessWidget {
   const SimilarBooksListView({super.key});
@@ -13,7 +13,7 @@ class SimilarBooksListView extends StatelessWidget {
         itemBuilder: (context, index) {
           return const Padding(
             padding: EdgeInsets.symmetric(horizontal: 5.0),
-            child: CustomBookItem(),
+            child: CustomBookImage(imageUrl: '',),
           );
         },
       ),
