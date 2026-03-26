@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:folder/Features/Home/presentation/view/widgets/book_list_view_item.dart';
+import 'package:folder/Features/Home/presentation/view/widgets/newset_books_list_view_item.dart';
 
 class SearchResultListView extends StatelessWidget {
   const SearchResultListView({super.key});
@@ -12,7 +12,8 @@ class SearchResultListView extends StatelessWidget {
       itemBuilder: (context, index) {
         return Padding(
           padding: const EdgeInsets.symmetric(vertical: 10),
-          child: const BOOKListViewItem(),
+          // child: const BOOKListViewItem(),
+          child: Text('data'),
         );
       },
     );

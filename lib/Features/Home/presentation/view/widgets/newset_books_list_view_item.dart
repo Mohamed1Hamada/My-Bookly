@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:folder/Features/Home/data/models/book_model/book_model.dart';
 import 'package:folder/Features/Home/presentation/view/widgets/book_rating.dart';
+import 'package:folder/Features/Home/presentation/view/widgets/custom_book_image.dart';
 import 'package:folder/core/utlis/app_router.dart';
-import 'package:folder/core/utlis/assets.dart';
 import 'package:folder/core/utlis/styles.dart';
 import 'package:go_router/go_router.dart';
 
-class BOOKListViewItem extends StatelessWidget {
-  const BOOKListViewItem({super.key});
+class NewsetBooksListViewItem extends StatelessWidget {
+  const NewsetBooksListViewItem({super.key, required this.bookModel});
+  final BookModel bookModel;
 
   @override
   Widget build(BuildContext context) {
@@ -18,18 +20,8 @@ class BOOKListViewItem extends StatelessWidget {
         height: 125,
         child: Row(
           children: [
-            AspectRatio(
-              aspectRatio: 2.5 / 4,
-              child: Container(
-                decoration: const BoxDecoration(
-                  color: Colors.red,
-                  borderRadius: BorderRadius.all(Radius.circular(16)),
-                  image: DecorationImage(
-                    image: AssetImage(AssetsData.test),
-                    fit: BoxFit.fill,
-                  ),
-                ),
-              ),
+            CustomBookImage(
+              imageUrl: bookModel.volumeInfo.imageLinks.thumbnail,
             ),
             const SizedBox(width: 30),
             Expanded(
@@ -40,7 +32,7 @@ class BOOKListViewItem extends StatelessWidget {
                   SizedBox(
                     width: MediaQuery.of(context).size.width * .5,
                     child: Text(
-                      'Harry Potter and the Goblet of Fire',
+                      bookModel.volumeInfo.title!,
                       textAlign: TextAlign.start,
                       style: Styles.textStyle20.copyWith(
                         fontFamily: 'GtSectraFine',
@@ -50,18 +42,22 @@ class BOOKListViewItem extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 3),
-                  const Text('J.K. Rowling', style: Styles.textStyle14),
+                  Text(
+                    bookModel.volumeInfo.authors?[0] ?? 'Unknown Author',
+                    style: Styles.textStyle14,
+                  ),
                   const SizedBox(height: 3),
                   Row(
                     children: [
                       Text(
-                        '19.99 \$',
-                        style: Styles.textStyle20.copyWith(
+                        'Free',
+                        style: Styles.textStyle16.copyWith(
                           fontWeight: FontWeight.bold,
+                          fontFamily: 'GtSectraFine',
                         ),
                       ),
                       const Spacer(),
-                      const BookRating(),
+                      BookRating(),
                     ],
                   ),
                 ],
