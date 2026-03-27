@@ -13,7 +13,7 @@ class HomeRepoImpl implements HomeRepo {
     try {
       var data = await apiService.get(
         endPoint:
-            'volumes?Filter=free-ebooks&q=subject:Programming &Sorting=newest',
+            'volumes?Filter=free-ebooks&q=subject:computer science &Sorting=newest',
       );
       List<BookModel> books = [];
       for (var item in data['items']) {

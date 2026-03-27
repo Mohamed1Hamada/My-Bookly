@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'package:folder/core/utlis/styles.dart';
 
 class BookRating extends StatelessWidget {
@@ -7,6 +8,7 @@ class BookRating extends StatelessWidget {
     this.mainAxisAlignment = MainAxisAlignment.start,
   });
   final MainAxisAlignment mainAxisAlignment;
+
   @override
   Widget build(BuildContext context) {
     return Row(
