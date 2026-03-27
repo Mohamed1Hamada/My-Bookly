@@ -14,14 +14,15 @@ class NewsetBooksListViewItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        GoRouter.of(context).push(AppRouter.kBookDetailsView);
+        
+        GoRouter.of(context).push(AppRouter.kBookDetailsView, extra: bookModel);
       },
       child: SizedBox(
         height: 125,
         child: Row(
           children: [
             CustomBookImage(
-              imageUrl: bookModel.volumeInfo.imageLinks?.thumbnail??'',
+              imageUrl: bookModel.volumeInfo.imageLinks?.thumbnail ?? '',
             ),
             const SizedBox(width: 30),
             Expanded(
@@ -39,7 +40,6 @@ class NewsetBooksListViewItem extends StatelessWidget {
                       ),
                       overflow: TextOverflow.ellipsis,
                       maxLines: 2,
-                      
                     ),
                   ),
                   const SizedBox(height: 3),

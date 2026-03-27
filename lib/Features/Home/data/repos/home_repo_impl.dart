@@ -32,8 +32,7 @@ class HomeRepoImpl implements HomeRepo {
   Future<Either<Failure, List<BookModel>>> fetchFeaturedBooks() async {
     try {
       var data = await apiService.get(
-        endPoint:
-            'volumes?Filter=free-ebooks&q=subject:Programming',
+        endPoint: 'volumes?Filter=free-ebooks&q=subject:Programming',
       );
       List<BookModel> books = [];
       for (var item in data['items']) {
@@ -47,11 +46,14 @@ class HomeRepoImpl implements HomeRepo {
       return Left(ServerFailure(e.toString()));
     }
   }
-   Future<Either<Failure, List<BookModel>>> fetchSimilarBooks({required String category}) async {
+
+  @override
+  Future<Either<Failure, List<BookModel>>> fetchSimilarBooks({
+    required String category,
+  }) async {
     try {
       var data = await apiService.get(
-        endPoint:
-            'volumes?Filter=free-ebooks&q=subject:$category &Sorting=relevance',
+        endPoint: 'volumes?Filter=free-ebooks&Sorting=relevance &q=$category ',
       );
       List<BookModel> books = [];
       for (var item in data['items']) {
