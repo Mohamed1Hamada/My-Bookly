@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:folder/Features/Home/data/models/book_model/book_model.dart';
+import 'package:folder/core/utlis/function/launch_url.dart';
 import 'package:folder/core/widgets/custom_button.dart';
 
 class BooksAction extends StatelessWidget {
-  const BooksAction({super.key});
+  const BooksAction({super.key, required this.bookModel});
+  final BookModel bookModel;
 
   @override
   Widget build(BuildContext context) {
@@ -12,7 +15,7 @@ class BooksAction extends StatelessWidget {
         children: [
           Expanded(
             child: const CustomButton(
-              text: '19.99\$',
+              text: 'Free',
               backgroundColor: Color(0xffFFFFFF),
               textColor: Colors.black,
               borderRadius: BorderRadius.only(
@@ -23,11 +26,15 @@ class BooksAction extends StatelessWidget {
           ),
           Expanded(
             child: CustomButton(
+              onPressed: () async {
+                launchCustomUrl(context, bookModel.volumeInfo.previewLink);
+              },
+
               fontSize: 16,
-              text: 'Free',
-              backgroundColor: Color(0xffEF8262),
+              text: getText(bookModel),
+              backgroundColor: const Color(0xffEF8262),
               textColor: Colors.white,
-              borderRadius: BorderRadius.only(
+              borderRadius: const BorderRadius.only(
                 topRight: Radius.circular(16),
                 bottomRight: Radius.circular(16),
               ),
@@ -36,5 +43,13 @@ class BooksAction extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  String getText(BookModel bookModel) {
+    if (bookModel.volumeInfo.previewLink == null) {
+      return 'Not Available';
+    } else {
+      return 'Preview';
+    }
   }
 }
