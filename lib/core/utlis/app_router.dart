@@ -5,6 +5,8 @@ import 'package:folder/Features/Home/presentation/manager/similar_books/similar_
 import 'package:folder/Features/Home/presentation/view/book_details_view.dart';
 import 'package:folder/Features/Home/presentation/view/home_view.dart';
 import 'package:folder/Features/Splash/presentation/views/splash_view.dart';
+import 'package:folder/Features/search/data/repo/search_repo.dart';
+import 'package:folder/Features/search/presentation/manager/Search_Result/search_result_cubit.dart';
 import 'package:folder/Features/search/presentation/views/search_view.dart';
 import 'package:folder/core/utlis/service_locator.dart';
 import 'package:go_router/go_router.dart';
@@ -21,7 +23,10 @@ abstract class AppRouter {
 
       GoRoute(
         path: kSearchView,
-        builder: (context, state) => const SearchView(),
+        builder: (context, state) => BlocProvider(
+          create: (context) => SearchResultCubit(getIt.get<SearchRepo>()),
+          child: const SearchView(),
+        ),
       ),
       GoRoute(
         path: kBookDetailsView,

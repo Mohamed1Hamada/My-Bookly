@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:folder/Features/search/presentation/manager/Search_Result/search_result_cubit.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class CustomSearchTextField extends StatelessWidget {
@@ -7,6 +9,13 @@ class CustomSearchTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextField(
+      onSubmitted: (value) {
+        if (value.isNotEmpty) {
+          BlocProvider.of<SearchResultCubit>(
+            context,
+          ).fetchSearchResult(query: value);
+        }
+      },
       decoration: InputDecoration(
         enabledBorder: outlineInputBorder(),
         focusedBorder: outlineInputBorder(),

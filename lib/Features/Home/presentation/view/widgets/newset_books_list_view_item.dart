@@ -16,7 +16,7 @@ class NewsetBooksListViewItem extends StatelessWidget {
       onTap: () {
         
         GoRouter.of(context).push(AppRouter.kBookDetailsView, extra: bookModel);
-      },
+      }, 
       child: SizedBox(
         height: 125,
         child: Row(
