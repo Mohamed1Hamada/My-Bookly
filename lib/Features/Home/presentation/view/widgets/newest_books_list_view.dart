@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:folder/Features/Home/presentation/manager/Newset_books/newset_books_cubit.dart';
+import 'package:folder/Features/Home/presentation/manager/Newset_books/newest_books_cubit.dart';
+import 'package:folder/Features/Home/presentation/manager/Newset_books/newest_books_state.dart';
 import 'package:folder/Features/Home/presentation/view/widgets/newset_books_list_view_item.dart';
 import 'package:folder/core/widgets/custom_error_widget.dart';
 import 'package:folder/core/widgets/custom_loading_indicator.dart';
@@ -10,9 +11,9 @@ class NewsetBooksListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<NewsetBooksCubit, NewsetBooksState>(
+    return BlocBuilder<NewestBooksCubit, NewestBooksState>(
       builder: (context, state) {
-        if (state is NewsetBooksSuccess) {
+        if (state is NewestBooksSuccess) {
           return ListView.builder(
             physics: const NeverScrollableScrollPhysics(),
             padding: EdgeInsets.zero,
@@ -24,7 +25,7 @@ class NewsetBooksListView extends StatelessWidget {
               );
             },
           );
-        } else if (state is NewsetBooksFailure) {
+        } else if (state is NewestBooksFailure) {
           return CustomErrorWidget(state.errorMessage);
         } else {
           return const CustomLoadingIndicator();

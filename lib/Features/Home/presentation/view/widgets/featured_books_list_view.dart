@@ -44,7 +44,7 @@ class FeaturedBooksListView extends StatelessWidget {
         } else if (state is FeaturedBooksFailure) {
           return CustomErrorWidget(state.errorMessage);
         }
-        return CustomLoadingIndicator();
+        return const CustomLoadingIndicator();
       },
     );
   }

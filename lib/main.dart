@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:folder/Features/Home/data/repos/home_repo.dart';
 import 'package:folder/Features/Home/presentation/manager/Featured_books/featured_books_cubit.dart';
-import 'package:folder/Features/Home/presentation/manager/Newset_books/newset_books_cubit.dart';
+import 'package:folder/Features/Home/presentation/manager/Newset_books/newest_books_cubit.dart';
 import 'package:folder/constants.dart';
 import 'package:folder/core/utlis/app_router.dart';
 import 'package:folder/core/utlis/service_locator.dart';
@@ -21,7 +21,7 @@ class Bookly extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(
-          create: (context) => NewsetBooksCubit(getIt.get<HomeRepo>())..fetchNewsetBooks(),
+          create: (context) => NewestBooksCubit(getIt.get<HomeRepo>())..fetchNewsetBooks(),
         ),
         BlocProvider(
           create: (context) =>

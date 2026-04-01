@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:folder/Features/Home/presentation/view/widgets/newset_books_list_view.dart';
+import 'package:folder/Features/Home/presentation/view/widgets/newest_books_list_view.dart';
 import 'package:folder/Features/Home/presentation/view/widgets/custom_app_bar.dart';
 import 'package:folder/Features/Home/presentation/view/widgets/featured_books_list_view.dart';
 import 'package:folder/constants.dart';
@@ -25,7 +25,7 @@ class HomeViewBody extends StatelessWidget {
               const SizedBox(height: 50),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 30.0),
-                child: Text(
+                child:  Text(
                   'Newest Books',
                   style: Styles.textStyle20.copyWith(fontFamily: kGtSectraFine),
                 ),
@@ -35,7 +35,7 @@ class HomeViewBody extends StatelessWidget {
           ),
         ),
         const SliverFillRemaining(
-          child: Padding(
+          child:  Padding(
             padding: EdgeInsets.symmetric(horizontal: 30.0),
             child: NewsetBooksListView(),
           ),
