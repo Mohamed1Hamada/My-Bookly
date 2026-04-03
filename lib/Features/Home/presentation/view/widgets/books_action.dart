@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:folder/Features/Home/data/models/book_model/book_model.dart';
+import 'package:folder/core/model/book_model/book_model.dart';
 import 'package:folder/core/utlis/function/launch_url.dart';
 import 'package:folder/core/widgets/custom_button.dart';
 

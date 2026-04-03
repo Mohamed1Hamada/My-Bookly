@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
-import 'package:folder/Features/Home/data/models/book_model/book_model.dart';
+import 'package:folder/core/model/book_model/book_model.dart';
 import 'package:folder/Features/search/data/repo/search_repo.dart';
 import 'package:folder/core/errors/failure.dart';
 import 'package:folder/core/utlis/api_service.dart';

@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:folder/Features/Home/data/models/book_model/book_model.dart';
+import 'package:folder/core/model/book_model/book_model.dart';
 import 'package:folder/Features/Home/data/repos/home_repo.dart';
 part 'featured_books_state.dart';
 

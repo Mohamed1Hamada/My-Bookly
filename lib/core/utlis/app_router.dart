@@ -1,5 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:folder/Features/Home/data/models/book_model/book_model.dart';
+import 'package:folder/core/model/book_model/book_model.dart';
 import 'package:folder/Features/Home/data/repos/home_repo.dart';
 import 'package:folder/Features/Home/presentation/manager/similar_books/similar_books_cubit.dart';
 import 'package:folder/Features/Home/presentation/view/book_details_view.dart';
